@@ -13,15 +13,15 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
         <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
         <div className="relative overflow-hidden">
             <img
-            src={product.image}
-            alt={product.name}
-            width={600}
-            height={450}
-            loading="lazy"
-            className={`aspect-4/3 w-full object-cover transition duration-300 group-hover:scale-105 ${
-                outOfStock ? "opacity-50 grayscale" : ""
-            }`}
-            />
+                src={`${import.meta.env.BASE_URL}${product.image}`}
+                alt={product.name}
+                width={600}
+                height={450}
+                loading="lazy"
+                className={`aspect-4/3 w-full object-cover transition duration-300 group-hover:scale-105 ${
+                    outOfStock ? "opacity-50 grayscale" : ""
+                }`}
+                />
             {outOfStock && (
             <span className="absolute left-2 top-2 rounded-full bg-slate-900 px-2.5 py-0.5 text-xs font-semibold text-white">
                 Sold out
